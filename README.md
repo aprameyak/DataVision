@@ -24,6 +24,10 @@ Video demo: https://youtu.be/DR2BjuHC1mY
 - Backend: Flask, LangChain and LangGraph, Google Gemini (`gemini-2.0-flash`)
 - Analysis: pandas, NumPy, SciPy, Matplotlib, Seaborn
 
+## Development Setup
+
+For new contributors: create and activate a Python virtual environment, install backend dependencies with `pip install -r requirements.txt`, then create a `.env` file in `api/` (or the repo root) containing `GEMINI_API_KEY=your_key_here`. Run the Flask backend with `python api/app.py` (port 5000) and the Next.js frontend with `npm run dev` (port 3000) in a separate terminal.
+
 ## Getting started
 
 Prerequisites: Node.js, Python 3, and a Gemini API key.
