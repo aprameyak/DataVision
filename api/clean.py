@@ -35,13 +35,23 @@ Here is the overview of the dataframe:
 def data_clean(df, llm, file_path):
     data_overview = utils.overview_data(df)
     clean_data_prompt = clean_data_prompt_template.format(data_overview=data_overview)
-    llm_output = utils.cleanCode(llm.invoke(clean_data_prompt))
+    try:
+        raw_output = llm.invoke(clean_data_prompt)
+    except Exception as e:
+        return jsonify({"error": "LLM request failed: " + str(e)}), 502
+    llm_output = utils.cleanCode(str(raw_output))
     if llm_output == "NO CLEANING NECESSARY":
         return jsonify({"summary": "NO CLEANING NECESSARY", "code": None, "cleaned_df": None})
     else:
-        json_output = json.loads(llm_output)
-        summary = json_output['summary']
-        code = json_output['clean_dataframe']
+        try:
+            json_output = json.loads(llm_output)
+        except (json.JSONDecodeError, ValueError):
+            return jsonify({"error": "LLM returned malformed output; please retry."}), 502
+        try:
+            summary = json_output['summary']
+            code = json_output['clean_dataframe']
+        except (KeyError, TypeError):
+            return jsonify({"error": "LLM output is missing 'summary' or 'clean_dataframe'; please retry."}), 502
         try:
             local_env = {}
             exec(code, globals(), local_env)
