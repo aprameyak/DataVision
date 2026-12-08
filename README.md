@@ -24,15 +24,23 @@ Video demo: https://youtu.be/DR2BjuHC1mY
 - Backend: Flask, LangChain and LangGraph, Google Gemini (`gemini-2.0-flash`)
 - Analysis: pandas, NumPy, SciPy, Matplotlib, Seaborn
 
-## Development Setup
+## Environment Setup
 
-For new contributors: create and activate a Python virtual environment, install backend dependencies with `pip install -r requirements.txt`, then create a `.env` file in `api/` (or the repo root) containing `GEMINI_API_KEY=your_key_here`. Run the Flask backend with `python api/app.py` (port 5000) and the Next.js frontend with `npm run dev` (port 3000) in a separate terminal.
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Create a file named `.env` in the repository root (next to `README.md`).
+3. Add the line below and replace `your_api_key_here` with your own key:
+
+   ```dotenv
+   GEMINI_API_KEY=your_api_key_here
+   ```
+
+The Flask backend loads this value with `python-dotenv`. Keep the `.env` file local and never commit your API key.
 
 ## Getting started
 
 Prerequisites: Node.js, Python 3, and a Gemini API key.
 
-The backend reads one environment variable, `GEMINI_API_KEY`, through `python-dotenv`. There is no `.env.example`; create a `.env` file in `api/` (or the repo root) containing that variable.
+Before starting the Flask API, follow [Environment Setup](#environment-setup) to configure the Gemini API key.
 
 Start the Flask API on port 5000:
 
